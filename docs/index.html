@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Karadeniz Atlası — Yöresel Lezzetler ve Gezilecek Yerler</title>
+    <meta name="description" content="Karadeniz şehirlerinin yöresel yemeklerini, tarihi mekanlarını ve yaylalarını keşfedebileceğiniz interaktif kültür ve gezi rehberi." />
+    <meta property="og:title" content="Karadeniz Atlası — Yöresel Lezzetler ve Gezilecek Yerler" />
+    <meta property="og:description" content="Karadeniz şehirlerinin yöresel yemeklerini, tarihi mekanlarını ve yaylalarını keşfedebileceğiniz interaktif kültür ve gezi rehberi." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-CS_E0fjd.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CfSCewRN.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      (function () {
+        var mod = document.querySelector('script[type="module"]');
+        if (!mod) return;
+        var src = mod.getAttribute('src') || '';
+        if (src.indexOf('main.tsx') === -1) return;
+
+        function fallbackToDocs() {
+          var root = document.getElementById('root');
+          if (root && root.childNodes.length > 0) return;
+          fetch('./docs/index.html', { method: 'HEAD' })
+            .then(function (res) {
+              if (res.ok) {
+                window.location.replace('./docs/');
+              }
+            })
+            .catch(function () {});
+        }
+
+        mod.addEventListener('error', fallbackToDocs);
+        window.setTimeout(fallbackToDocs, 1500);
+      })();
+    </script>
+  </body>
+</html>
+

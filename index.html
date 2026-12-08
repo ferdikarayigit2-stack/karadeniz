@@ -19,6 +19,29 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        var mod = document.querySelector('script[type="module"]');
+        if (!mod) return;
+        var src = mod.getAttribute('src') || '';
+        if (src.indexOf('main.tsx') === -1) return;
+
+        function fallbackToDocs() {
+          var root = document.getElementById('root');
+          if (root && root.childNodes.length > 0) return;
+          fetch('./docs/index.html', { method: 'HEAD' })
+            .then(function (res) {
+              if (res.ok) {
+                window.location.replace('./docs/');
+              }
+            })
+            .catch(function () {});
+        }
+
+        mod.addEventListener('error', fallbackToDocs);
+        window.setTimeout(fallbackToDocs, 1500);
+      })();
+    </script>
   </body>
 </html>
 
