@@ -1,0 +1,6 @@
+{
+  "name": "Karadeniz Atlası",
+  "description": "Karadeniz şehirlerinin yöresel yemeklerini, tarihi mekanlarını ve yaylalarını keşfedebileceğiniz interaktif kültür ve gezi rehberi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
