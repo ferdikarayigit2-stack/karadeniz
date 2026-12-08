@@ -1,4 +1,4 @@
-import { Search, X } from 'lucide-react';
+import { ArrowUpRight, Box, Search, X } from 'lucide-react';
 import type { KaradenizCity, SubRegion } from '../data/karadenizCities';
 
 export type RegionFilter = 'Tümü' | SubRegion;
@@ -177,6 +177,30 @@ export function CitySidebar({
             })}
           </ul>
         )}
+
+        <div className="mt-3 pt-3 border-t border-hairline">
+          <p className="px-3 pb-1.5 text-[11px] font-mono uppercase tracking-wider text-ink-muted">
+            Mini Oyun
+          </p>
+          <a
+            href="./oyun.html"
+            onClick={onCloseMobile}
+            className="w-full min-h-[48px] px-3 py-2.5 rounded-lg flex items-center justify-between gap-3 text-left text-ink bg-white/75 border border-hairline hover:border-forest hover:bg-white transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+          >
+            <div className="min-w-0 flex items-center gap-3">
+              <Box className="w-4 h-4 text-forest shrink-0" aria-hidden="true" />
+              <div className="min-w-0">
+                <span className="block text-sm font-semibold truncate">
+                  Küp Oyunu
+                </span>
+                <span className="block text-[11px] text-ink-muted truncate">
+                  Küp Kulesi Bulmacası
+                </span>
+              </div>
+            </div>
+            <ArrowUpRight className="w-4 h-4 text-ink-muted shrink-0" aria-hidden="true" />
+          </a>
+        </div>
       </nav>
 
       {/* Quiet Editorial Footer inside Sidebar */}
