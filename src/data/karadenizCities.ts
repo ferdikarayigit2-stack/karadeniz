@@ -1,3 +1,10 @@
+import sumelaTrabzonImg from '../assets/images/karadeniz_sumela_trabzon_1796761373461.jpg';
+import rizeAyderImg from '../assets/images/karadeniz_rize_ayder_1796761373955.jpg';
+import amasraSinopCoastImg from '../assets/images/karadeniz_amasra_sinop_coast_1796761374374.jpg';
+import kuymakBreakfastImg from '../assets/images/karadeniz_kuymak_breakfast_1796761374087.jpg';
+import hamsiTavaImg from '../assets/images/karadeniz_hamsi_tava_1796761374975.jpg';
+import pideKaralahanaImg from '../assets/images/karadeniz_pide_karalahana_1796761375358.jpg';
+
 export type SubRegion = 'Doğu Karadeniz' | 'Orta Karadeniz' | 'Batı Karadeniz';
 
 export interface DishItem {
@@ -60,7 +67,7 @@ export const KARADENIZ_CITIES: KaradenizCity[] = [
     culinaryCharacter: 'Tereyağı, mısır unu ve Karadeniz balığı ekseninde şekillenen doyurucu kıyı ve yayla mutfağı.',
     signatureDish: 'Akçaabat Köftesi & Kuymak',
     topLandmark: 'Sümela Manastırı',
-    heroImage: '/src/assets/images/karadeniz_sumela_trabzon_1796761373461.jpg',
+    heroImage: sumelaTrabzonImg,
     heroImageAlt: 'Maçka dağlarında sisler arasında Sümela Manastırı',
     heroCaption: 'Levha 01 — Altındere Vadisi yamaçlarına kurulu Sümela Manastırı ve sabah sisi.',
     motif: 'mountain',
@@ -74,7 +81,7 @@ export const KARADENIZ_CITIES: KaradenizCity[] = [
           'İnce öğütülmüş fırınlanmış mısır ununun hakiki Trabzon tereyağında kavrulup yayla telli peyniri (kolot) ile buluşturulmasıyla hazırlanır. Yağı üzerine çıkana kadar kısık ateşte pişirilir.',
         ingredients: ['Trabzon tereyağı', 'Kolot peyniri', 'Kavrulmuş mısır unu', 'Kaynak suyu'],
         servingNote: 'Sıcak bakır sahanda, çıtır köy ekmeği ve demli çay eşliğinde tüketilir.',
-        image: '/src/assets/images/karadeniz_kuymak_breakfast_1796761374087.jpg',
+        image: kuymakBreakfastImg,
         imageAlt: 'Bakır sahanda erimiş peynirli Trabzon kuymağı ve ince belli bardakta çay',
       },
       {
@@ -96,7 +103,7 @@ export const KARADENIZ_CITIES: KaradenizCity[] = [
           'Taş fırında yüksek ısıda pişirilen yuvarlak veya uzun kenarlı hamurun içine taze kaşar, kolot ve imansız peynir karışımı konur; fırından çıkar çıkmaz üzerine bol köy tereyağı ve isteğe göre yumurta eklenir.',
         ingredients: ['El açması maya hamuru', 'Trabzon peyniri', 'Köy tereyağı', 'Yumurta'],
         servingNote: 'Pazar sabahlarının ve sahil lokantalarının vazgeçilmez ortak sofrasıdır.',
-        image: '/src/assets/images/karadeniz_pide_karalahana_1796761375358.jpg',
+        image: pideKaralahanaImg,
         imageAlt: 'Odun ateşinde pişmiş yuvarlak Trabzon peynirli pidesi ve karalahana sarması',
       },
       {
@@ -108,7 +115,7 @@ export const KARADENIZ_CITIES: KaradenizCity[] = [
           'Kasım ile Şubat ayları arasında yağlanan Karadeniz hamsisi ayıklanıp mısır ununa bulanır, bakır tavaya kuyrukları merkeze gelecek şekilde dizilerek her iki yüzü çıtır kızartılır.',
         ingredients: ['Taze Karadeniz hamsisi', 'Mısır unu', 'Deniz tuzu', 'Limon & Roka'],
         servingNote: 'Kırmızı soğan halkaları, roka ve mısır ekmeğiyle servis edilir.',
-        image: '/src/assets/images/karadeniz_hamsi_tava_1796761374975.jpg',
+        image: hamsiTavaImg,
         imageAlt: 'Bakır tavada dairesel dizilmiş çıtır Karadeniz hamsi tava',
       },
       {
@@ -196,7 +203,7 @@ export const KARADENIZ_CITIES: KaradenizCity[] = [
     culinaryCharacter: 'Çay kültürü, doğal yayla balı, karalahana yemekleri ve mısır unlu geleneksel tarifler.',
     signatureDish: 'Muhlama & Rize Kavurması',
     topLandmark: 'Ayder ve Pokut Yaylaları',
-    heroImage: '/src/assets/images/karadeniz_rize_ayder_1796761373955.jpg',
+    heroImage: rizeAyderImg,
     heroImageAlt: 'Rize dağlarında teraslanmış çay bahçeleri ve ahşap yayla evi',
     heroCaption: 'Levha 02 — Kaçkar eteklerinde teraslanmış Rize çay bahçeleri ve sabah sisi.',
     motif: 'tea',
@@ -210,7 +217,7 @@ export const KARADENIZ_CITIES: KaradenizCity[] = [
           'Rize usulü muhlamada peynir oranı mısır ununa göre daha yüksektir; taze yayla tereyağı eritildikten sonra az miktarda mısır unu kavrulur ve erimeye uygun tel peynir ilave edilerek uzayan ipeksi kıvam elde edilir.',
         ingredients: ['Rize tel peyniri', 'Yayla tereyağı', 'Mısır unu', 'Ilık su'],
         servingNote: 'Taş fırından yeni çıkmış Rize simidi veya mısır ekmeği ile yenir.',
-        image: '/src/assets/images/karadeniz_kuymak_breakfast_1796761374087.jpg',
+        image: kuymakBreakfastImg,
         imageAlt: 'Bakır tavada uzayan peynirli Rize muhlaması ve siyah çay',
       },
       {
@@ -836,7 +843,7 @@ export const KARADENIZ_CITIES: KaradenizCity[] = [
     culinaryCharacter: 'İki farklı sosla sunulan kulak hamuru mantısı, nokul, kestane ve taze kıyı balıkları.',
     signatureDish: 'Cevizli Sinop Mantısı & Nokul',
     topLandmark: 'Tarihi Sinop Cezaevi & Hamsilos Koyu',
-    heroImage: '/src/assets/images/karadeniz_amasra_sinop_coast_1796761374374.jpg',
+    heroImage: amasraSinopCoastImg,
     heroImageAlt: 'Karadeniz yarımadasında tarihi taş kale surları ve sakin balıkçı limanı',
     heroCaption: 'Levha 03 — Yarımada surları ve doğal limanıyla Karadeniz kıyı yerleşim dokusu.',
     motif: 'coast',
@@ -1347,7 +1354,7 @@ export const KARADENIZ_CITIES: KaradenizCity[] = [
     culinaryCharacter: '30’a yakın mevsim otuyla hazırlanan Amasra salatası, taze deniz balıkları ve pumpum çorbası.',
     signatureDish: 'Amasra Salatası & Balık / Pumpum Çorbası',
     topLandmark: 'Amasra Kalesi & Güzelcehisar Lav Sütunları',
-    heroImage: '/src/assets/images/karadeniz_amasra_sinop_coast_1796761374374.jpg',
+    heroImage: amasraSinopCoastImg,
     heroImageAlt: 'Amasra yarımadası taş surları, ahşap evleri ve günbatımında balıkçı limanı',
     heroCaption: 'Levha 04 — Amasra Büyük Liman ve Boztepe surlarının altın saat ışığındaki silueti.',
     motif: 'coast',
