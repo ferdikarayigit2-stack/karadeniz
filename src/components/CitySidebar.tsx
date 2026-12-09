@@ -1,4 +1,4 @@
-import { ArrowUpRight, Box, Search, X } from 'lucide-react';
+import { ArrowUpRight, Box, FileText, Search, X } from 'lucide-react';
 import type { KaradenizCity, SubRegion } from '../data/karadenizCities';
 
 export type RegionFilter = 'Tümü' | SubRegion;
@@ -200,6 +200,30 @@ export function CitySidebar({
             </div>
             <ArrowUpRight className="w-4 h-4 text-ink-muted shrink-0" aria-hidden="true" />
           </a>
+        </div>
+
+        <div className="md:hidden mt-3 pt-3 border-t border-hairline">
+          <p className="px-3 pb-1.5 text-[11px] font-mono uppercase tracking-wider text-ink-muted">
+            Sınavlar
+          </p>
+          <div className="space-y-1">
+            <a
+              href="./1sinav.docx"
+              onClick={onCloseMobile}
+              className="w-full min-h-[44px] px-3 py-2 rounded-lg flex items-center justify-between gap-3 text-sm font-medium text-ink bg-white/75 border border-hairline hover:border-forest hover:bg-white transition-colors"
+            >
+              <span>1. Sınav</span>
+              <FileText className="w-4 h-4 text-ink-muted shrink-0" aria-hidden="true" />
+            </a>
+            <a
+              href="./2sinav.docx"
+              onClick={onCloseMobile}
+              className="w-full min-h-[44px] px-3 py-2 rounded-lg flex items-center justify-between gap-3 text-sm font-medium text-ink bg-white/75 border border-hairline hover:border-forest hover:bg-white transition-colors"
+            >
+              <span>2. Sınav</span>
+              <FileText className="w-4 h-4 text-ink-muted shrink-0" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </nav>
 

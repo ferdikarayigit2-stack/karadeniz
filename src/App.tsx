@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Bookmark, Menu } from 'lucide-react';
+import { Bookmark, ChevronDown, FileText, Menu } from 'lucide-react';
 import { KARADENIZ_CITIES } from './data/karadenizCities';
 import { CitySidebar, type RegionFilter } from './components/CitySidebar';
 import { CityShowcase, type ContentTab } from './components/CityShowcase';
@@ -19,7 +19,9 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<ContentTab>('all');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSavedDrawerOpen, setIsSavedDrawerOpen] = useState(false);
+  const [isExamsOpen, setIsExamsOpen] = useState(false);
   const mainScrollRef = useRef<HTMLDivElement>(null);
+  const examsMenuRef = useRef<HTMLDivElement>(null);
 
   const [savedItems, setSavedItems] = useState<SavedEntry[]>(() => {
     try {
@@ -43,6 +45,29 @@ export default function App() {
       // ignore storage write error
     }
   }, [savedItems]);
+
+  useEffect(() => {
+    if (!isExamsOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsExamsOpen(false);
+      }
+    };
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        examsMenuRef.current &&
+        !examsMenuRef.current.contains(e.target as Node)
+      ) {
+        setIsExamsOpen(false);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isExamsOpen]);
 
   const filteredCities = useMemo(() => {
     const query = searchQuery.trim().toLocaleLowerCase('tr-TR');
@@ -220,6 +245,64 @@ export default function App() {
             >
               Saha Notu
             </button>
+
+            <div
+              ref={examsMenuRef}
+              className="relative shrink-0"
+              onMouseEnter={() => setIsExamsOpen(true)}
+              onMouseLeave={() => setIsExamsOpen(false)}
+            >
+              <button
+                type="button"
+                onClick={() => setIsExamsOpen((prev) => !prev)}
+                aria-expanded={isExamsOpen}
+                aria-haspopup="menu"
+                className="inline-flex items-center gap-1 hover:text-ink hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-forest rounded"
+              >
+                <span>Sınavlar</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                    isExamsOpen ? 'rotate-180 text-ink' : ''
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {isExamsOpen && (
+                <div
+                  role="menu"
+                  aria-label="Sınavlar menüsü"
+                  className="absolute left-0 top-full pt-2 z-40 min-w-[176px]"
+                >
+                  <div className="rounded-lg border border-hairline bg-white shadow-md py-1.5">
+                    <a
+                      role="menuitem"
+                      href="./1sinav.docx"
+                      onClick={() => setIsExamsOpen(false)}
+                      className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm font-medium text-ink hover:bg-paper-alt hover:text-forest transition-colors whitespace-nowrap"
+                    >
+                      <span>1. Sınav</span>
+                      <FileText
+                        className="w-3.5 h-3.5 text-ink-muted shrink-0"
+                        aria-hidden="true"
+                      />
+                    </a>
+                    <a
+                      role="menuitem"
+                      href="./2sinav.docx"
+                      onClick={() => setIsExamsOpen(false)}
+                      className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm font-medium text-ink hover:bg-paper-alt hover:text-forest transition-colors whitespace-nowrap"
+                    >
+                      <span>2. Sınav</span>
+                      <FileText
+                        className="w-3.5 h-3.5 text-ink-muted shrink-0"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
           </nav>
 
           {/* Zone 3: Single Primary Action */}

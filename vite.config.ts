@@ -26,6 +26,18 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+
+          const staticTargets = ['oyun.html', '1sinav.docx', '2sinav.docx'];
+          const outDirs = [distDir, path.resolve(__dirname, 'docs')];
+          for (const targetDir of outDirs) {
+            if (!fs.existsSync(targetDir)) continue;
+            for (const fileName of staticTargets) {
+              const srcFile = path.resolve(__dirname, fileName);
+              if (fs.existsSync(srcFile)) {
+                fs.copyFileSync(srcFile, path.resolve(targetDir, fileName));
+              }
+            }
+          }
         },
       },
     ],
