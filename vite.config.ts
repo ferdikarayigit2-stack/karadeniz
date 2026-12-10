@@ -27,7 +27,12 @@ export default defineConfig(() => {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
 
-          const staticTargets = ['oyun.html', '1sinav.docx', '2sinav.docx'];
+          const staticTargets = [
+            'oyun.html',
+            'kameraoyunu.html',
+            '1sinav.docx',
+            '2sinav.docx',
+          ];
           const outDirs = [distDir, path.resolve(__dirname, 'docs')];
           for (const targetDir of outDirs) {
             if (!fs.existsSync(targetDir)) continue;
