@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parmakla Çizim Oyunu</title>
+  <!-- MediaPipe Hands & Camera Utils CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #game-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      max-width: 1280px;
+      max-height: 720px;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    video {
+      display: none;
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Üst Bilgi & Kontrol Çubuğu */
+    #top-bar {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .badge {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(8px);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      pointer-events: auto;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    button {
+      background: rgba(30, 41, 59, 0.88);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    button:hover {
+      background: #334155;
+      transform: translateY(-1px);
+    }
+
+    /* Alt Renk Paleti */
+    #palette-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 85px;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 14px;
+      gap: 10px;
+      z-index: 10;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .color-btn {
+      flex: 1;
+      height: 100%;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      border: 3px solid transparent;
+      transition: transform 0.15s, border-color 0.15s;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    .color-btn.active {
+      border-color: #ffffff;
+      transform: scale(1.04);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    }
+
+    /* Yükleniyor / Başlangıç Ekranı */
+    #loading-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.94);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 5px solid rgba(255, 255, 255, 0.2);
+      border-top-color: #38bdf8;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 16px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="game-container">
+    <video id="input_video" playsinline></video>
+    <!-- Kamera görüntüsü ve imleç katmanı -->
+    <canvas id="output_canvas"></canvas>
+    <!-- Kalıcı çizim katmanı -->
+    <canvas id="draw_canvas"></canvas>
+
+    <div id="top-bar">
+      <div class="badge" id="status-text">☝️ Sadece işaret parmağını kaldır: ÇİZ | Alt panelden renk seç</div>
+      <div class="action-buttons">
+        <button id="clear-btn">🗑️ Temizle (C)</button>
+        <button id="save-btn">💾 Kaydet (S)</button>
+      </div>
+    </div>
+
+    <div id="palette-bar">
+      <div class="color-btn active" data-color="#0088ff" data-eraser="false" style="background:#0088ff;">MAVİ</div>
+      <div class="color-btn" data-color="#10b981" data-eraser="false" style="background:#10b981;">YEŞİL</div>
+      <div class="color-btn" data-color="#ef4444" data-eraser="false" style="background:#ef4444;">KIRMIZI</div>
+      <div class="color-btn" data-color="#facc15" data-eraser="false" style="background:#facc15; color:#1e293b; text-shadow:none;">SARI</div>
+      <div class="color-btn" data-color="#a855f7" data-eraser="false" style="background:#a855f7;">MOR</div>
+      <div class="color-btn" data-color="#000000" data-eraser="true" style="background:#475569;">SİLGİ</div>
+    </div>
+
+    <div id="loading-overlay">
+      <div class="spinner"></div>
+      <h2>Kamera ve El Takibi Başlatılıyor...</h2>
+      <p style="margin-top: 8px; color: #94a3b8; max-width: 420px;">
+        Lütfen tarayıcının kamera izni isteğini onaylayın. İlk yüklemede yapay zeka modelinin indirilmesi birkaç saniye sürebilir.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const videoElement = document.getElementById('input_video');
+    const outputCanvas = document.getElementById('output_canvas');
+    const outputCtx = outputCanvas.getContext('2d');
+    const drawCanvas = document.getElementById('draw_canvas');
+    const drawCtx = drawCanvas.getContext('2d');
+    const loadingOverlay = document.getElementById('loading-overlay');
+    const colorButtons = document.querySelectorAll('.color-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const saveBtn = document.getElementById('save-btn');
+
+    let currentColor = '#0088ff';
+    let isEraser = false;
+    let prevX = null;
+    let prevY = null;
+    let isInitialized = false;
+
+    function resizeCanvases() {
+      const container = document.getElementById('game-container');
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+
+      // Mevcut çizimi koru
+      const tempCanvas = document.createElement('canvas');
+      tempCanvas.width = drawCanvas.width;
+      tempCanvas.height = drawCanvas.height;
+      if (drawCanvas.width > 0 && drawCanvas.height > 0) {
+        tempCanvas.getContext('2d').drawImage(drawCanvas, 0, 0);
+      }
+
+      outputCanvas.width = w;
+      outputCanvas.height = h;
+      drawCanvas.width = w;
+      drawCanvas.height = h;
+
+      if (tempCanvas.width > 0 && tempCanvas.height > 0) {
+        drawCtx.drawImage(tempCanvas, 0, 0, w, h);
+      }
+    }
+
+    window.addEventListener('resize', resizeCanvases);
+    resizeCanvases();
+
+    function selectPaletteIndex(index) {
+      if (index < 0 || index >= colorButtons.length) return;
+      colorButtons.forEach(btn => btn.classList.remove('active'));
+      const selected = colorButtons[index];
+      selected.classList.add('active');
+      isEraser = selected.dataset.eraser === 'true';
+      currentColor = selected.dataset.color;
+    }
+
+    // Fare/dokunma ile de renk seçimi desteği
+    colorButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => selectPaletteIndex(idx));
+    });
+
+    function clearCanvas() {
+      drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+    }
+
+    function saveDrawing() {
+      const merged = document.createElement('canvas');
+      merged.width = outputCanvas.width;
+      merged.height = outputCanvas.height;
+      const mCtx = merged.getContext('2d');
+      mCtx.drawImage(outputCanvas, 0, 0);
+      mCtx.drawImage(drawCanvas, 0, 0);
+
+      const link = document.createElement('a');
+      link.download = 'parmak-cizimim.png';
+      link.href = merged.toDataURL('image/png');
+      link.click();
+    }
+
+    clearBtn.addEventListener('click', clearCanvas);
+    saveBtn.addEventListener('click', saveDrawing);
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() === 'c') clearCanvas();
+      if (e.key.toLowerCase() === 's') saveDrawing();
+    });
+
+    // Sadece işaret parmağının kalkık olup olmadığını kontrol et
+    function isIndexOnlyUp(landmarks) {
+      const indexUp = landmarks[8].y < landmarks[6].y;
+      const middleDown = landmarks[12].y > landmarks[10].y;
+      const ringDown = landmarks[16].y > landmarks[14].y;
+      const pinkyDown = landmarks[20].y > landmarks[18].y;
+      return indexUp && middleDown && ringDown && pinkyDown;
+    }
+
+    function onResults(results) {
+      if (!isInitialized) {
+        loadingOverlay.style.display = 'none';
+        isInitialized = true;
+      }
+
+      const w = outputCanvas.width;
+      const h = outputCanvas.height;
+
+      outputCtx.save();
+      outputCtx.clearRect(0, 0, w, h);
+
+      // Kamera görüntüsünü ayna modunda çiz
+      outputCtx.translate(w, 0);
+      outputCtx.scale(-1, 1);
+      outputCtx.drawImage(results.image, 0, 0, w, h);
+      outputCtx.restore();
+
+      if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
+        const landmarks = results.multiHandLandmarks[0];
+        const indexTip = landmarks[8];
+
+        // Ayna görüntüsüne göre X koordinatını ters çevir
+        const ix = (1 - indexTip.x) * w;
+        const iy = indexTip.y * h;
+
+        // Parmak ucu imleci
+        outputCtx.beginPath();
+        outputCtx.arc(ix, iy, isEraser ? 22 : 11, 0, 2 * Math.PI);
+        outputCtx.fillStyle = isEraser ? 'rgba(255,255,255,0.6)' : currentColor;
+        outputCtx.fill();
+        outputCtx.lineWidth = 2.5;
+        outputCtx.strokeStyle = '#ffffff';
+        outputCtx.stroke();
+
+        const paletteHeight = 85;
+        // Alt renk paletine dokunuldu mu?
+        if (iy > h - paletteHeight) {
+          prevX = null;
+          prevY = null;
+          const boxWidth = w / colorButtons.length;
+          const idx = Math.floor(ix / boxWidth);
+          selectPaletteIndex(idx);
+        } else if (isIndexOnlyUp(landmarks)) {
+          if (prevX !== null && prevY !== null) {
+            drawCtx.save();
+            drawCtx.beginPath();
+            drawCtx.moveTo(prevX, prevY);
+            drawCtx.lineTo(ix, iy);
+            drawCtx.lineCap = 'round';
+            drawCtx.lineJoin = 'round';
+
+            if (isEraser) {
+              drawCtx.globalCompositeOperation = 'destination-out';
+              drawCtx.lineWidth = 45;
+            } else {
+              drawCtx.globalCompositeOperation = 'source-over';
+              drawCtx.strokeStyle = currentColor;
+              drawCtx.lineWidth = 8;
+            }
+
+            drawCtx.stroke();
+            drawCtx.restore();
+          }
+          prevX = ix;
+          prevY = iy;
+        } else {
+          prevX = null;
+          prevY = null;
+        }
+      } else {
+        prevX = null;
+        prevY = null;
+      }
+    }
+
+    const hands = new Hands({
+      locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
+    });
+
+    hands.setOptions({
+      maxNumHands: 1,
+      modelComplexity: 1,
+      minDetectionConfidence: 0.65,
+      minTrackingConfidence: 0.65
+    });
+
+    hands.onResults(onResults);
+
+    const camera = new Camera(videoElement, {
+      onFrame: async () => {
+        await hands.send({ image: videoElement });
+      },
+      width: 1280,
+      height: 720
+    });
+
+    camera.start().catch((err) => {
+      loadingOverlay.innerHTML = `
+        <h2 style="color:#f87171;">Kamera Erişimi Sağlanamadı</h2>
+        <p style="margin-top:10px; color:#cbd5e1;">
+          Tarayıcı ayarlarından kamera izni verdiğinizden ve sayfanın HTTPS (ör. GitHub Pages) veya localhost üzerinden açıldığından emin olun.
+        </p>
+      `;
+      console.error(err);
+    });
+  </script>
+</body>
+</html>
